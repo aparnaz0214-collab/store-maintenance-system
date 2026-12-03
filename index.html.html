@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Store & Maintenance System</title>
+<style>
+:root{--bg:#f5f6f7;--sf:#fff;--tx:#1b2430;--mu:#5d6978;--bd:#dde1e6;--ac:#0b6e6e;--acs:#e0f1f0;--on:#fff;--rb:#fde8e8;--rt:#b42318;--yb:#fff2cc;--yt:#7a5200;--gb:#e2f4e8;--gt:#1b6b3a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161b;--sf:#1a2128;--tx:#e6eaee;--mu:#9aa6b3;--bd:#2c353e;--ac:#4fc3bd;--acs:#183331;--on:#06201f;--rb:#3a1b1b;--rt:#ff9d94;--yb:#3a2f12;--yt:#f2c864;--gb:#143023;--gt:#7fdca1;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161b;--sf:#1a2128;--tx:#e6eaee;--mu:#9aa6b3;--bd:#2c353e;--ac:#4fc3bd;--acs:#183331;--on:#06201f;--rb:#3a1b1b;--rt:#ff9d94;--yb:#3a2f12;--yt:#f2c864;--gb:#143023;--gt:#7fdca1;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 20px;background:var(--sf);border-bottom:1px solid var(--bd)}
+.brand{font-weight:700;font-size:16px;margin-right:auto}
+.tag{background:var(--yb);color:var(--yt);padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600}
+.seg{display:flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:6px 14px;cursor:pointer;border-right:1px solid var(--bd)}
+.seg button:last-child{border:0}.seg .on{background:var(--ac);color:var(--on);font-weight:600}
+.lay{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 56px)}
+nav{background:var(--sf);border-right:1px solid var(--bd);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+nav small{color:var(--mu);padding:0 10px 6px}
+nav button{text-align:left;border:0;background:none;padding:9px 10px;border-radius:7px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+nav button:hover{background:var(--bg)}nav .on{background:var(--acs);color:var(--ac);font-weight:600}
+nav i{font-style:normal;font-size:11px;color:var(--mu)}
+main{padding:22px 24px;max-width:1100px;width:100%}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:0 0 12px}.mu{color:var(--mu)}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:16px;margin:16px 0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}.w{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mu);font-weight:600}
+input,select{padding:8px 10px;border:1px solid var(--bd);border-radius:7px;background:var(--sf);font-weight:400;color:var(--tx)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.parts{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}.parts label:first-child{flex:1;min-width:200px}
+.pri,.sec,.sm{border-radius:7px;cursor:pointer;border:1px solid var(--ac)}
+.pri{background:var(--ac);color:var(--on);padding:9px 18px;font-weight:600}
+.sec{background:none;color:var(--ac);padding:8px 14px}.sm{background:none;color:var(--ac);padding:4px 10px;font-size:13px;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--acs);color:var(--ac);padding:3px 4px 3px 10px;border-radius:99px;margin:0 6px 10px 0;font-size:13px}
+.chip button{border:0;background:none;cursor:pointer;color:inherit;font-size:16px;line-height:1}
+.f{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.f button{border:1px solid var(--bd);background:var(--sf);border-radius:99px;padding:4px 12px;cursor:pointer}
+.f .on{border-color:var(--ac);background:var(--acs);color:var(--ac);font-weight:600}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--bd);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--bd);vertical-align:top}
+th{font-size:12px;color:var(--mu);font-weight:600}tr:last-child td{border:0}
+.b{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.Pending{background:var(--bd);color:var(--mu)}.Issued{background:var(--acs);color:var(--ac)}
+.Purchase{background:var(--yb);color:var(--yt)}.Closed{border:1px solid var(--bd);color:var(--mu)}
+.Red{background:var(--rb);color:var(--rt)}.Yellow{background:var(--yb);color:var(--yt)}.Green{background:var(--gb);color:var(--gt)}
+.num{font-variant-numeric:tabular-nums;font-weight:600}
+.fl{display:flex;gap:3px;align-items:center;flex-wrap:wrap}.fl span{font-size:10.5px;padding:1px 7px;border-radius:4px;background:var(--bd);color:var(--mu);white-space:nowrap}.fl em{font-style:normal;color:var(--mu);font-size:10px}.fl .d{background:var(--gb);color:var(--gt)}.fl .c{background:var(--ac);color:var(--on)}.fl .x{background:var(--rb);color:var(--rt)}.fl .s{opacity:.5;text-decoration:line-through}
+tr.m td{border-bottom:0;padding-bottom:4px}.fr td{padding-top:0}
+.esc{display:inline-block;background:var(--rb);color:var(--rt);padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;margin-top:4px}
+tr.low td{background:var(--gb)}.lw{display:none;color:var(--gt);font-weight:600}tr.low .lw{display:inline}
+.Approved{background:var(--gb);color:var(--gt)}.Rejected{background:var(--rb);color:var(--rt)}.Received{background:var(--acs);color:var(--ac)}
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.kp{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:2px;color:inherit}.kp b{font-size:24px}button.kp{cursor:pointer}button.kp:hover{border-color:var(--ac)}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-bottom:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.tw+h2{margin-top:22px}@media(max-width:760px){.kg{grid-template-columns:1fr}}
+.kg{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.lk{border:0;background:none;color:var(--ac);font-weight:700;cursor:pointer;padding:0;text-decoration:underline}tr.ck{cursor:pointer}tr.ck:hover td{background:var(--bg)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}.md{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:20px;max-width:580px;width:100%;max-height:85vh;overflow:auto}.md table{min-width:0!important}.md .tw{margin:10px 0}
+.lgn{max-width:420px;margin:5vh auto;padding:0 16px}.uc{font-size:13px}
+:root{--nv:#0e3434}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--nv:#0b1a1b}}:root[data-theme="dark"]{--nv:#0b1a1b}
+h1{letter-spacing:-.3px}.card{box-shadow:0 1px 2px rgba(16,24,40,.06)}th{background:var(--bg)}tbody tr:hover td{background:var(--bg)}.tw{box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px}
+.ic{width:18px;height:18px;flex:none}.brand{display:flex;align-items:center;font-size:17px;white-space:nowrap}.lm2{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--ac);color:var(--on);margin-right:10px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--acs);color:var(--ac);display:inline-grid;place-items:center;font-weight:700;font-size:13px}.uc{line-height:1.25}
+nav{background:var(--nv);border:0;padding:16px 12px}nav small{color:#8fb3b1}nav button{color:#d5e6e5;justify-content:flex-start;align-items:center;gap:11px;padding:10px 12px}nav button:hover{background:rgba(255,255,255,.08)}nav .on{background:rgba(255,255,255,.16);color:#fff}
+.hero{background:linear-gradient(120deg,#0a4f4f,#0f8f8a);color:#fff;border-radius:14px;padding:22px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}.hero h1{color:#fff;margin:2px 0 4px;font-size:26px}.hero p{margin:0;opacity:.92}.hero small{opacity:.75}.hb{display:flex;gap:8px;flex-wrap:wrap}.hero button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}.hero button:hover{background:rgba(255,255,255,.3)}
+.kg{gap:14px}.kp{box-shadow:0 1px 2px rgba(16,24,40,.06);transition:transform .15s,border-color .15s}button.kp:hover{transform:translateY(-2px)}.kp b{font-size:27px;letter-spacing:-.5px}.ki{width:36px;height:36px;border-radius:10px;background:var(--acs);color:var(--ac);display:grid;place-items:center;margin-bottom:8px}.kp.r .ki{background:var(--rb);color:var(--rt)}
+.cols{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin:16px 0}.cols .card{margin:0}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.pl{display:grid;grid-template-columns:120px 1fr 28px;gap:10px;align-items:center;width:100%;border:0;background:none;padding:8px 0;cursor:pointer;text-align:left}.pl:hover>span:first-child{color:var(--ac)}.pl b{text-align:right}
+.pb{display:block;height:8px;border-radius:99px;background:var(--bd);overflow:hidden}.pb span{display:block;height:100%;background:var(--ac);border-radius:99px}
+.dn{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.dl{display:grid;gap:6px}.dl button{display:flex;gap:8px;align-items:center;border:0;background:none;cursor:pointer;padding:2px 0}.dl i{width:10px;height:10px;border-radius:3px}
+.ls{display:grid;gap:12px}.ls button{border:0;background:none;text-align:left;cursor:pointer;display:grid;gap:5px;padding:0;width:100%}.ls .r{display:flex;justify-content:space-between;gap:8px}
+.auth{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}.auth aside{background:linear-gradient(150deg,#0a4f4f,#0f8f8a);color:#fff;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}.auth aside h1{font-size:32px;line-height:1.15;margin:0 0 12px}.auth aside p{opacity:.88;max-width:430px}.stp{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:9px}.stp li{counter-increment:s;display:flex;gap:10px;align-items:center}.stp li::before{content:counter(s);width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:12px;font-weight:700}
+.fm{display:flex;flex-direction:column;justify-content:center;padding:32px;max-width:480px;width:100%;margin:0 auto}.dg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dm{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--bd);background:var(--sf);border-radius:10px;padding:10px 12px;cursor:pointer}.dm:hover{border-color:var(--ac)}
+@media(max-width:760px){.auth{grid-template-columns:1fr}.auth aside{padding:24px}.auth aside h1{font-size:24px}.hero h1{font-size:22px}}
+#t{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s;max-width:90vw}
+#t.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.lay{grid-template-columns:1fr}nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--bd)}nav small{display:none}nav button{white-space:nowrap}.g{grid-template-columns:1fr}main{padding:16px}}
+</style></head><body>
+<div id="app"></div><div id="t" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const F={"Press Shop":["PR-01","PR-02","PR-03"],"Assembly":["AS-01","AS-02","AS-03"],"Packaging":["PK-01","PK-02"]};
+const P=[["Ball Bearing 6205",4,10],["V-Belt B52",14,10],["Hydraulic Oil 20L",22,8],["Proximity Sensor M18",3,3],["Contactor 25A",9,6],["Grease Cartridge",40,15],["Hydraulic Hose 1/2 in",6,5],["Solenoid Valve 24V",2,4],["Timing Belt T10",11,4],["Air Filter Element",18,6],["Limit Switch",7,5],["Fuse 10A",60,20]].map(([n,s,m],id)=>({id,n,s,m}));
+let R=[{id:1005,d:"26 Nov",f:"Assembly",m:"AS-03",p:"Valve not actuating",parts:[[7,2]],s:"Closed"},
+{id:1004,d:"01 Dec",f:"Press Shop",m:"PR-01",p:"Bearing noise on flywheel",parts:[[0,6],[5,2]],s:"Pending"},
+{id:1003,d:"01 Dec",f:"Packaging",m:"PK-02",p:"Sealer not detecting product",parts:[[3,4]],s:"Purchase Needed"},
+{id:1002,d:"02 Dec",f:"Assembly",m:"AS-01",p:"Conveyor belt slipping",parts:[[1,2]],s:"Pending"},
+{id:1001,d:"30 Nov",f:"Press Shop",m:"PR-02",p:"Hydraulic leak at main ram",parts:[[6,1],[2,1]],s:"Issued"}].sort((a,b)=>b.id-a.id);
+let nid=1006,role="Requestor",pg="req",rf="All",sf="All",d={f:"Press Shop",m:"PR-01",p:"",pid:0,q:1,parts:[]};
+const MENU={Requestor:[["dash","Dashboard"],["req","Maintenance Request"],["stock","Stock List"]],Store:[["dash","Dashboard"],["req","Maintenance Requests"],["stock","Stock List"],["recv","Material Received"],["ret","Return"]],Operations:[["dash","Dashboard"],["req","Maintenance Requests"],["pr","Purchase Request"],["stock","Stock List"],["cost","Machines and Cost"],["rep","Reports"]],Admin:[["dash","Dashboard"],["appr","Approvals"],["req","Maintenance Requests"],["stock","Stock List"],["cost","Machines and Cost"],["rep","Reports"]]};
+const LP=[180,420,3200,1450,1850,260,950,2900,1100,640,780,25],SUP=["Apex Industrial","Bharat Spares","Citywide Traders"],LIM=50000,ST=["Request","Store Check","Purchase","Approval","Received","Issued","Cost on Machine"];
+const rs=n=>"₹"+Math.round(n).toLocaleString("en-IN"),cost=r=>r.parts.reduce((a,[i,q])=>a+q*LP[i],0),enough=r=>r.parts.every(([i,q])=>P[i].s>=q);
+const qd=i=>[[1.04,.97,1.08],[.98,1.05,1.02],[1.06,1.01,.95]][i%3].map(k=>Math.round(LP[i]*k));
+let PO=[{id:501,pid:3,q:4,sup:SUP[1],rate:1400,rq:1003,s:"Pending Approval"},{id:502,pid:7,q:20,sup:SUP[0],rate:2850,rq:null,s:"Pending Approval"}],npo=503,GR=[],RT=[];
+let pr={pid:0,q:1,rq:"",qs:qd(0)},rc={po:"",pid:0,q:1,inv:"",rate:LP[0]},rt={pid:0,q:1,why:"Unused after job"};
+R.forEach(r=>{if(r.s=="Issued"||r.s=="Closed")r.cost=cost(r)});
+const urg=p=>p.s<=p.m?"Red":p.s<=p.m*1.5?"Yellow":"Green";
+const O=(a,v,t=x=>x)=>a.map(x=>`<option value="${x}" ${x==v?"selected":""}>${t(x)}</option>`).join("");
+const chips=(a,c,v)=>`<div class=f>${a.map(x=>`<button class="${x==c?"on":""}" onclick="${v}='${x}';render()">${x}</button>`).join("")}</div>`;
+function T(m){const t=$("#t");t.textContent=m;t.classList.add("on");clearTimeout(T.h);T.h=setTimeout(()=>t.classList.remove("on"),2800)}
+function setRole(r){role=r;pg=MENU[r][0][0];render()}
+function soon(){const[a,b]=SOON[pg];return`<h1>${a}</h1><div class=card><p>${b}</p><p class=mu>Coming in the next build of this prototype.</p></div>`}
+function reqPage(){
+ const L=R.filter(r=>rf=="All"||r.s==rf),act=role=="Store"||role=="Requestor"||role=="Operations";
+ const form=role!="Requestor"?"":`<section class=card><h2>New maintenance request</h2><div class=g>
+ <label>Production floor<select onchange="d.f=this.value;d.m=F[d.f][0];render()">${O(Object.keys(F),d.f)}</select></label>
+ <label>Machine number<select onchange="d.m=this.value">${O(F[d.f],d.m)}</select></label>
+ <label class=w>Problem<input value="${esc(d.p)}" oninput="d.p=this.value" placeholder="What is wrong with the machine?"></label></div>
+ <div class=parts><label>Part needed<select onchange="d.pid=+this.value">${O(P.map(p=>p.id),d.pid,i=>P[i].n)}</select></label>
+ <label>Qty<input type=number min=1 value="${d.q}" oninput="d.q=+this.value" style="width:80px"></label><button class=sec onclick="addPart()">Add part</button></div>
+ <div>${d.parts.map(([i,q],k)=>`<span class=chip>${P[i].n} × ${q}<button aria-label="Remove" onclick="d.parts.splice(${k},1);render()">×</button></span>`).join("")||`<p class=mu style="margin:0 0 10px">No parts added yet.</p>`}</div>
+ <button class=pri onclick="submitReq()">Submit request</button></section>`;
+ return`<h1>${role=="Requestor"?"Maintenance Request":"Maintenance Requests"}</h1><p class=mu>${role=="Store"?"Issue material from stock. If stock is short, the request moves to Purchase Needed.":role=="Requestor"?"Report a machine problem and list the parts you need.":"All requests across the factory."}</p>${form}
+ ${chips(["All","Pending","Issued","Purchase Needed","Closed"],rf,"rf")}
+ <div class=tw><table><thead><tr><th>Request</th><th>Floor / Machine</th><th>Problem</th><th>Parts</th><th>Status</th>${act?"<th>Action</th>":""}</tr></thead><tbody>
+ ${L.map(r=>`<tr class=m><td><button class=lk onclick="vw={t:'r',id:${r.id}};render()">MR-${r.id}</button><br><span class=mu>${r.d}</span></td><td>${r.f}<br><span class=mu>${r.m}</span></td><td>${esc(r.p)}</td><td>${r.parts.map(([i,q])=>`${P[i].n} × ${q}`).join("<br>")}</td><td><span class="b ${r.s.split(" ")[0]}">${r.s}</span></td>${act?`<td>${role=="Store"&&(r.s=="Pending"||r.s=="Purchase Needed"&&enough(r))?`<button class=sm onclick="chk(${r.id})">Issue material</button>`:role=="Requestor"&&r.s=="Issued"?`<button class=sm onclick="cls(${r.id})">Close request</button>`:r.s=="Purchase Needed"?(role=="Operations"&&!PO.find(p=>p.rq==r.id)?`<button class=sm onclick="raise(${r.id})">Raise purchase</button>`:`<span class=mu>Awaiting purchase</span>`):""}</td>`:""}</tr><tr class=fr><td colspan=${act?6:5}>${flow(r)}</td></tr>`).join("")||`<tr><td colspan=6 class=mu>No requests with this status.</td></tr>`}
+ </tbody></table></div>`}
+function addPart(){const q=Math.max(1,Math.floor(d.q)||1),e=d.parts.find(x=>x[0]==d.pid);e?e[1]+=q:d.parts.push([d.pid,q]);d.q=1;render()}
+function submitReq(){if(!d.p.trim()||!d.parts.length)return T("Describe the problem and add at least one part.");
+ const id=nid++;R.unshift({id,d:"03 Dec",f:d.f,m:d.m,p:d.p.trim(),parts:d.parts,s:"Pending"});d.p="";d.parts=[];rf="All";render();T(`MR-${id} submitted. Status: Pending`)}
+function chk(id){const r=R.find(x=>x.id==id),short=r.parts.filter(([i,q])=>P[i].s<q);
+ if(short.length){r.s="Purchase Needed";T(`Short on ${short.map(([i])=>P[i].n).join(", ")}. Marked Purchase Needed.`)}
+ else{r.parts.forEach(([i,q])=>P[i].s-=q);r.s="Issued";r.cost=cost(r);T(`MR-${id} issued. Stock updated. ${rs(r.cost)} booked to ${r.m}.`)}render()}
+function cls(id){R.find(x=>x.id==id).s="Closed";render();T(`MR-${id} closed.`)}
+const tbl=(h,rows)=>`<div class=tw><table style="min-width:420px"><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")||`<tr><td colspan=${h.length} class=mu>Nothing recorded yet.</td></tr>`}</tbody></table></div>`;
+function flow(r){const po=PO.find(p=>p.rq==r.id),done=r.s=="Issued"||r.s=="Closed";let c,x=-1;
+ if(done)c=7;else if(r.s=="Pending")c=1;else if(!po)c=2;else if(po.s=="Pending Approval")c=3;else if(po.s=="Rejected"){c=3;x=3}else c=po.s=="Approved"?4:5;
+ const sk=done&&!po?[2,3,4]:[];
+ return`<div class=fl>${ST.map((n,i)=>`<span class="${sk.includes(i)?"s":i==x?"x":i<c?"d":i==c?"c":""}">${n}</span>`).join("<em>›</em>")}</div>`}
+function hl(){const m=Math.min(...pr.qs.filter(x=>x>0));document.querySelectorAll(".qr").forEach((e,k)=>{e.classList.toggle("low",pr.qs[k]==m);e.querySelector(".tot").textContent=rs(pr.qs[k]*pr.q)})}
+function prPage(){const m=Math.min(...pr.qs.filter(x=>x>0)),pn=R.filter(r=>r.s=="Purchase Needed");
+ return`<h1>Purchase Request</h1><p class=mu>Compare three supplier quotes. The lowest price is highlighted and selected.</p>
+ <section class=card><h2>New purchase request</h2><div class=g>
+ <label>Product<select onchange="pr.pid=+this.value;pr.qs=qd(pr.pid);rc.rate=LP[pr.pid];render()">${O(P.map(p=>p.id),pr.pid,i=>P[i].n)}</select></label>
+ <label>Quantity<input type=number min=1 value="${pr.q}" oninput="pr.q=+this.value;hl()"></label>
+ <label class=w>For request (optional)<select onchange="pr.rq=this.value"><option value="">None, general restock</option>${pn.map(r=>`<option value="${r.id}" ${r.id==pr.rq?"selected":""}>MR-${r.id}, ${r.m}</option>`).join("")}</select></label></div>
+ <p>Last purchase price: <b>${rs(LP[pr.pid])}</b> per unit. Current stock ${P[pr.pid].s}, minimum ${P[pr.pid].m}.</p>
+ <div class=tw style="margin-bottom:12px"><table style="min-width:420px"><thead><tr><th>Supplier</th><th>Quote (₹ per unit)</th><th>Total</th><th></th></tr></thead><tbody>${SUP.map((s,k)=>`<tr class="qr ${pr.qs[k]==m?"low":""}"><td>${s}</td><td><input type=number min=1 value="${pr.qs[k]}" style="width:110px" oninput="pr.qs[${k}]=+this.value;hl()"></td><td class=tot>${rs(pr.qs[k]*pr.q)}</td><td><span class=lw>Lowest price</span></td></tr>`).join("")}</tbody></table></div>
+ <button class=pri onclick="subPR()">Create purchase request</button></section><h2>Purchase requests</h2>${poTable(0)}`}
+function subPR(){const q=Math.floor(pr.q);if(!(q>0)||pr.qs.some(x=>!(x>0)))return T("Enter a quantity and all three quotes.");
+ const m=Math.min(...pr.qs),k=pr.qs.indexOf(m),id=npo++;PO.unshift({id,pid:pr.pid,q,sup:SUP[k],rate:m,rq:pr.rq?+pr.rq:null,s:"Pending Approval"});pr.rq="";render();T(`PR-${id} sent to Admin. Supplier: ${SUP[k]} at ${rs(m)}.`)}
+function poTable(adm){return`<div class=tw><table><thead><tr><th>Purchase request</th><th>Product</th><th>Qty</th><th>Supplier and rate</th><th>Total</th><th>Status</th>${adm?"<th>Action</th>":""}</tr></thead><tbody>${PO.map(p=>{const t=p.q*p.rate;return`<tr><td><b>PR-${p.id}</b>${p.rq?`<br><span class=mu>For MR-${p.rq}</span>`:""}</td><td>${P[p.pid].n}</td><td class=num>${p.q}</td><td>${p.sup}<br><span class=mu>${rs(p.rate)} per unit</span></td><td class=num>${rs(t)}${t>LIM?`<br><span class=esc>Escalated to higher approver</span>`:""}</td><td><span class="b ${p.s.split(" ")[0]}">${p.s}</span></td>${adm?`<td>${p.s=="Pending Approval"?`<button class=sm onclick="dec(${p.id},'Approved')">Approve</button> <button class=sm onclick="dec(${p.id},'Rejected')">Reject</button>`:""}</td>`:""}</tr>`}).join("")}</tbody></table></div>`}
+function apprPage(){return`<h1>Approvals</h1><p class=mu>Requests above ${rs(LIM)} are tagged for a higher approver. This limit is a placeholder, to be confirmed.</p>${poTable(1)}`}
+function dec(id,s){PO.find(p=>p.id==id).s=s;render();T(`PR-${id} ${s.toLowerCase()}.`)}
+function pick(v){rc.po=v;const p=PO.find(x=>x.id==v);if(p){rc.pid=p.pid;rc.q=p.q;rc.rate=p.rate}render()}
+function recvPage(){const ap=PO.filter(p=>p.s=="Approved");
+ return`<h1>Material Received</h1><p class=mu>Record the supplier invoice. Stock increases when you save.</p>
+ <section class=card><div class=g><label class=w>Against purchase request<select onchange="pick(this.value)"><option value="">No purchase request</option>${ap.map(p=>`<option value="${p.id}" ${p.id==rc.po?"selected":""}>PR-${p.id}, ${P[p.pid].n} × ${p.q}</option>`).join("")}</select></label>
+ <label>Product<select onchange="rc.pid=+this.value">${O(P.map(p=>p.id),rc.pid,i=>P[i].n)}</select></label>
+ <label>Invoice number<input value="${esc(rc.inv)}" oninput="rc.inv=this.value" placeholder="e.g. INV-2291"></label>
+ <label>Quantity received<input type=number min=1 value="${rc.q}" oninput="rc.q=+this.value"></label>
+ <label>Rate (₹ per unit)<input type=number min=1 value="${rc.rate}" oninput="rc.rate=+this.value"></label></div><p></p><button class=pri onclick="recv()">Save and update stock</button></section>
+ <h2>Recent receipts</h2>${tbl(["Invoice","Product","Qty","Rate","New stock"],GR)}`}
+function recv(){const q=Math.floor(rc.q);if(!rc.inv.trim()||!(q>0)||!(rc.rate>0))return T("Enter invoice number, quantity and rate.");
+ const p=P[rc.pid];p.s+=q;LP[rc.pid]=rc.rate;const po=PO.find(x=>x.id==rc.po);if(po)po.s="Received";GR.unshift([esc(rc.inv.trim()),p.n,q,rs(rc.rate),p.s]);
+ rc={po:"",pid:rc.pid,q:1,inv:"",rate:LP[rc.pid]};render();T(`${p.n} stock is now ${p.s}. The Store can issue material to waiting requests.`)}
+function retPage(){return`<h1>Return</h1><p class=mu>Return unused material to the store. Stock increases when you save.</p>
+ <section class=card><div class=g><label>Product<select onchange="rt.pid=+this.value">${O(P.map(p=>p.id),rt.pid,i=>P[i].n)}</select></label>
+ <label>Quantity returned<input type=number min=1 value="${rt.q}" oninput="rt.q=+this.value"></label>
+ <label class=w>Reason<select onchange="rt.why=this.value">${O(["Unused after job","Issued in excess","Wrong item issued"],rt.why)}</select></label></div><p></p><button class=pri onclick="ret()">Save return</button></section>
+ <h2>Recent returns</h2>${tbl(["Product","Qty","Reason","New stock"],RT)}`}
+function ret(){const q=Math.floor(rt.q);if(!(q>0))return T("Enter a quantity.");const p=P[rt.pid];p.s+=q;RT.unshift([p.n,q,rt.why,p.s]);rt.q=1;render();T(`Return saved. ${p.n} stock is now ${p.s}.`)}
+const MO=["Aug","Sep","Oct","Nov","Dec"],BP=[182000,146000,210000,168000,124000],BE=[95000,88000,121000,102000,76000],H={"PR-01":18400,"PR-02":9600,"PR-03":4200,"AS-01":12500,"AS-02":7300,"AS-03":15800,"PK-01":3100,"PK-02":6900};
+let rpf="All";
+const kf=n=>"₹"+Math.round(n/1000)+"k",pc=(a,b)=>{const x=Math.round((a-b)/b*100);return(x>=0?"up ":"down ")+Math.abs(x)+"%"};
+function chart(){const W=640,V=280,b=34,t=24,l=46,mx=Math.ceil(Math.max(...BP,...BE)/50000)*50000,gw=(W-l)/5,bw=30,y=v=>V-b-(V-b-t)*v/mx;
+ const bar=(x,v,c)=>`<rect x="${x}" y="${y(v)}" width="${bw}" height="${V-b-y(v)}" rx="5" style="fill:var(${c})"/><text x="${x+bw/2}" y="${y(v)-6}" text-anchor="middle" font-size="10" font-weight="600" style="fill:var(--tx)">${kf(v)}</text>`;
+ const gl=[0,1,2,3,4].map(i=>{const v=mx*i/4;return`<line x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke-dasharray="${i?"3 4":"0"}" style="stroke:var(--bd)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end" font-size="10" style="fill:var(--mu)">${kf(v)}</text>`}).join("");
+ return`<svg viewBox="0 0 ${W} ${V}" style="width:100%;height:auto" role="img" aria-label="Monthly purchase and expenditure for the last 5 months"><rect x="${l+4*gw+4}" y="${t-12}" width="${gw-8}" height="${V-b-t+12}" rx="10" style="fill:var(--acs)"/>${gl}${MO.map((m,i)=>{const x=l+i*gw+gw/2-bw-2;return`<g opacity="${i==4?1:.55}" style="cursor:pointer" onclick="T('${m}: purchase ${rs(BP[i])}, expenditure ${rs(BE[i])}')">${bar(x,BP[i],"--ac")}${bar(x+bw+4,BE[i],"--mu")}</g><text x="${x+bw+2}" y="${V-12}" text-anchor="middle" font-size="12" font-weight="${i==4?700:400}" style="fill:var(--tx)">${m}${i==4?" (this month)":""}</text>`}).join("")}</svg>`}
+const U=[{n:"Ravi Kumar",e:"requestor@demo.com",p:"demo123",r:"Requestor"},{n:"Sunita Sharma",e:"store@demo.com",p:"demo123",r:"Store"},{n:"Amit Verma",e:"ops@demo.com",p:"demo123",r:"Operations"},{n:"Neha Singh",e:"admin@demo.com",p:"demo123",r:"Admin"}];
+let user=null,vw=null,au="in",lerr="",lf={e:"",p:"",n:"",r:"Requestor"};
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&vw){vw=null;render()}if(e.key=="Enter"&&!user&&e.target.tagName=="INPUT")au=="in"?login():signup()});
+function start(u){user=u;role=u.r;pg=MENU[role][0][0];rf="All";sf="All";vw=null;lerr="";lf={e:"",p:"",n:"",r:"Requestor"};render();T(`Welcome, ${u.n}. Signed in as ${role}.`)}
+function login(){const u=U.find(x=>x.e==lf.e.trim().toLowerCase()&&x.p==lf.p);if(!u){lerr="Wrong email or password. Try a demo account below.";return render()}start(u)}
+function quick(e){lf.e=e;lf.p="demo123";login()}
+function signup(){const e=lf.e.trim().toLowerCase();if(!lf.n.trim()||!e.includes("@")||lf.p.length<6){lerr="Enter your name, a valid email and a password of 6+ characters.";return render()}
+ if(U.some(x=>x.e==e)){lerr="This email already has an account. Log in instead.";return render()}const u={n:lf.n.trim(),e,p:lf.p,r:lf.r};U.push(u);start(u)}
+function logout(){user=null;vw=null;au="in";lerr="";render();T("You have been logged out.")}
+const ICO={dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',req:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',stock:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',pr:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h11l2-8H6"/>',appr:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',recv:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',ret:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',cost:'<path d="M6 4h12M6 9h12M9 4c6 0 6 10 0 10l7 6"/>',rep:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};ICO.check=ICO.appr;
+const ic=n=>`<svg class=ic viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]||""}</svg>`;
+function loginPage(){return`<div class=auth><aside><div class=brand><span class=lm2>${ic("stock")}</span>Store &amp; Maintenance</div><div><h1>From machine breakdown to cost on the machine.</h1><p>Raise a request, check stock, buy what is missing, get it approved, and see the cost land on the right machine.</p><ol class=stp>${ST.map(s=>`<li>${s}</li>`).join("")}</ol></div><span class=tag style="align-self:flex-start">Prototype - sample data</span></aside>
+ <section class=fm><h1>${au=="in"?"Welcome back":"Create your account"}</h1><p class=mu>${au=="in"?"Log in to open your dashboard.":"Choose a role to get the matching dashboard."}</p>
+ <div class=f style="margin-top:0"><button class="${au=="in"?"on":""}" onclick="au='in';lerr='';render()">Log in</button><button class="${au=="up"?"on":""}" onclick="au='up';lerr='';render()">Sign up</button></div>
+ <div class=g style="grid-template-columns:1fr">${au=="up"?`<label>Full name<input value="${esc(lf.n)}" oninput="lf.n=this.value"></label>`:""}
+ <label>Email<input type=email value="${esc(lf.e)}" oninput="lf.e=this.value" autocomplete=off></label>
+ <label>Password<input type=password value="${esc(lf.p)}" oninput="lf.p=this.value"></label>
+ ${au=="up"?`<label>Role<select onchange="lf.r=this.value">${O(Object.keys(MENU),lf.r)}</select></label>`:""}</div>
+ ${lerr?`<p style="color:var(--rt)" role=alert>${lerr}</p>`:""}<button class=pri style="margin-top:14px;width:100%" onclick="${au=="in"?"login()":"signup()"}">${au=="in"?"Log in":"Create account"}</button>
+ <h2 style="margin-top:26px">Try a demo account (password: demo123)</h2><div class=dg>${U.slice(0,4).map(u=>`<button class=dm onclick="quick('${u.e}')"><b>${u.r}</b><span class=mu>${u.n}</span></button>`).join("")}</div>
+ <p class=mu style="margin:12px 0 0">One dashboard is open at a time. Log out to open another role.</p></section></div>`}
+function render(){
+ if(!user){$("#app").innerHTML=loginPage();return}
+ const ini=user.n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+ $("#app").innerHTML=`<header><span class=brand><span class=lm2>${ic("stock")}</span>Store &amp; Maintenance</span><span class=tag style="margin-left:auto">Prototype - sample data</span><span class=av>${ini}</span><span class=uc><b>${esc(user.n)}</b><br><span class=mu>${role}</span></span><button class=sec onclick="logout()">Log out</button></header>
+ <div class=lay><nav><small>${role} menu</small>${MENU[role].map(([k,n])=>`<button class="${k==pg?"on":""}" onclick="pg='${k}';vw=null;render()">${ic(k)}<span>${n}</span></button>`).join("")}</nav><main>${({req:reqPage,stock:stockPage,pr:prPage,appr:apprPage,recv:recvPage,ret:retPage,cost:costPage,dash:dashPage,rep:repPage})[pg]()}</main></div>${vw?modal():""}`}
+function buy(pid,q,rq){pr={pid,q:Math.max(1,q),rq:rq||"",qs:qd(pid)};pg="pr";vw=null;render()}
+function raise(id){const r=R.find(x=>x.id==id),s=r.parts.find(([i,q])=>P[i].s<q)||r.parts[0];buy(s[0],s[1]-P[s[0]].s,id)}
+function act(k,i){if(k=="buy")return buy(i,P[i].m*2-P[i].s);if(k=="rcv"){rc={po:"",pid:i,q:1,inv:"",rate:LP[i]};pg="recv"}if(k=="rtn"){rt.pid=i;pg="ret"}if(k=="req"){d.pid=i;pg="req"}vw=null;render()}
+const rl=id=>`<button class=lk onclick="vw={t:'r',id:${id}};render()">MR-${id}</button>`,sb=r=>`<span class="b ${r.s.split(" ")[0]}">${r.s}</span>`;
+function modal(){let b="";
+ if(vw.t=="r"){const r=R.find(x=>x.id==vw.id),po=PO.find(p=>p.rq==r.id);
+  b=`<h2>MR-${r.id}: ${r.f}, ${r.m}</h2><p>${esc(r.p)}</p><p>${sb(r)} <span class=mu>Raised ${r.d}</span></p>${flow(r)}${tbl(["Part","Needed","In stock"],r.parts.map(([i,q])=>[P[i].n,q,P[i].s+(P[i].s<q?" (short)":"")]))}
+  <p>${po?`Purchase request PR-${po.id}: ${po.s}, ${po.sup} at ${rs(po.rate)} per unit. `:""}${r.cost!=null?`Cost booked to ${r.m}: <b>${rs(r.cost)}</b>.`:`Estimated cost: ${rs(cost(r))}.`}</p>
+  <div class=f>${role=="Store"&&(r.s=="Pending"||r.s=="Purchase Needed"&&enough(r))?`<button class=pri onclick="chk(${r.id})">Issue material</button>`:""}${role=="Requestor"&&r.s=="Issued"?`<button class=pri onclick="cls(${r.id})">Close request</button>`:""}${role=="Operations"&&r.s=="Purchase Needed"&&!po?`<button class=pri onclick="raise(${r.id})">Raise purchase request</button>`:""}</div>`}
+ else if(vw.t=="p"){const p=P[vw.id],u=urg(p),B=(k,t)=>`<button class=pri onclick="act('${k}',${p.id})">${t}</button> `;
+  b=`<h2>${p.n}</h2><p><span class="b ${u}">${u}</span></p><p>Current stock <b>${p.s}</b>, minimum <b>${p.m}</b>. Last purchase price ${rs(LP[p.id])}. Stock value ${rs(p.s*LP[p.id])}.</p><div class=f>${role=="Operations"?B("buy","Raise purchase request"):role=="Store"?B("rcv","Record receipt")+B("rtn","Record return"):role=="Requestor"?B("req","Use in new request"):""}</div>`}
+ else{const m=vw.id,fl=Object.keys(F).find(f=>F[f].includes(m)),l=R.filter(r=>r.m==m);
+  b=`<h2>${m}, ${fl}</h2><p>Earlier repairs this year: ${rs(H[m])}. Booked from requests: ${rs(l.reduce((a,r)=>a+(r.cost||0),0))}.</p>${tbl(["Request","Problem","Status","Cost"],l.map(r=>[rl(r.id),esc(r.p),sb(r),r.cost!=null?rs(r.cost):"Not yet booked"]))}`}
+ return`<div class=ov onclick="vw=null;render()"><div class=md role=dialog aria-modal=true onclick="event.stopPropagation()">${b}<div class=f style="justify-content:flex-end"><button class=sec onclick="vw=null;render()">Close</button></div></div></div>`}
+function dashPage(){
+ const cnt=s=>R.filter(r=>r.s==s).length,red=P.filter(p=>urg(p)=="Red").length,pend=PO.filter(p=>p.s=="Pending Approval"),ec=pend.filter(p=>p.q*p.rate>LIM).length,inv=P.reduce((a,p)=>a+p.s*LP[p.id],0),go=(p,x="")=>`pg='${p}';${x}render()`;
+ const iv=["Inventory value",rs(inv),P.length+" products in store",go("stock","sf='All';"),0,"stock"],rd=["Items in red",red,"At or below minimum",go("stock","sf='Red';"),1,"alert"];
+ const C={Requestor:[["Pending requests",cnt("Pending"),"Waiting for the Store",go("req","rf='Pending';"),0,"clock"],["Issued",cnt("Issued"),"Ready to close",go("req","rf='Issued';"),0,"check"],["Purchase needed",cnt("Purchase Needed"),"Waiting for purchase",go("req","rf='Purchase Needed';"),0,"pr"],rd],
+ Store:[["To issue",cnt("Pending"),"Pending requests",go("req","rf='Pending';"),0,"req"],rd,["Awaiting delivery",PO.filter(p=>p.s=="Approved").length,"Approved purchases",go("recv"),0,"recv"],["Purchase needed",cnt("Purchase Needed"),"Short on stock",go("req","rf='Purchase Needed';"),0,"pr"]],
+ Operations:[["Purchase needed",cnt("Purchase Needed"),"Raise purchase requests",go("req","rf='Purchase Needed';"),0,"pr"],iv,rd,["Pending approvals",pend.length,ec+" escalated",go("pr"),0,"appr"]],
+ Admin:[["Pending approvals",pend.length,ec+" escalated",go("appr"),0,"appr"],iv,rd,["Open requests",R.filter(r=>r.s!="Closed").length,"Not closed yet",go("req","rf='All';"),0,"req"]]}[role];
+ const Q={Requestor:[["New request","req"],["Stock list","stock"]],Store:[["Material received","recv"],["Return material","ret"]],Operations:[["New purchase request","pr"],["Reports","rep"]],Admin:[["Approvals","appr"],["Reports","rep"]]}[role];
+ const sum={Requestor:`${cnt("Pending")} requests are waiting for the Store and ${cnt("Issued")} are ready to close.`,Store:`${cnt("Pending")} requests to issue and ${red} items at or below minimum.`,Operations:`${cnt("Purchase Needed")} requests need a purchase and ${pend.length} purchase requests await approval.`,Admin:`${pend.length} purchase requests await approval, ${ec} of them escalated.`}[role];
+ const hr=new Date().getHours(),gr=hr<12?"morning":hr<17?"afternoon":"evening",tot=R.length||1,hc={Red:"#d92d20",Yellow:"#f5b301",Green:"#2e9e5b"},cn={Red:0,Yellow:0,Green:0};P.forEach(p=>cn[urg(p)]++);
+ let off=0;const seg=Object.keys(cn).map(k=>{const L=cn[k]/P.length*251.3,s=`<circle cx="60" cy="60" r="40" fill="none" stroke="${hc[k]}" stroke-width="16" stroke-dasharray="${L} ${251.3-L}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=L;return s}).join("");
+ const ch=role=="Operations"||role=="Admin"?`<section class=card><h2>Monthly purchase and expenditure</h2><div class=lg><span><i style="background:var(--ac)"></i>Purchase</span><span><i style="background:var(--mu)"></i>Expenditure (maintenance material)</span></div>${chart()}<p style="margin:8px 0 0">This month vs last month: purchase ${kf(BP[4])}, ${pc(BP[4],BP[3])} from ${kf(BP[3])}. Expenditure ${kf(BE[4])}, ${pc(BE[4],BE[3])} from ${kf(BE[3])}. Click a month for details.</p></section>`:"";
+ return`<section class=hero><div><small>${new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}</small><h1>Good ${gr}, ${esc(user.n.split(" ")[0])}</h1><p>${sum}</p></div><div class=hb>${Q.map(([t,k])=>`<button onclick="${go(k)}">${t}</button>`).join("")}</div></section>
+ <div class=kg>${C.map(([a,v,h,o,r,i])=>`<button class="kp${r?" r":""}" onclick="${o}"><span class=ki>${ic(i)}</span><span class=mu>${a}</span><b${r?` style="color:var(--rt)"`:""}>${v}</b><span class=mu>${h}</span></button>`).join("")}</div>
+ <div class=cols><section class=card><h2>Request pipeline</h2>${["Pending","Purchase Needed","Issued","Closed"].map(s=>`<button class=pl onclick="${go("req",`rf='${s}';`)}"><span>${s}</span><span class=pb><span style="width:${cnt(s)/tot*100}%"></span></span><b>${cnt(s)}</b></button>`).join("")}</section>
+ <section class=card><h2>Stock health</h2><div class=dn><svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Stock health"><circle cx="60" cy="60" r="40" fill="none" stroke-width="16" style="stroke:var(--bd)"/>${seg}<text x="60" y="58" text-anchor="middle" font-size="22" font-weight="700" style="fill:var(--tx)">${P.length}</text><text x="60" y="74" text-anchor="middle" font-size="10" style="fill:var(--mu)">products</text></svg>
+ <div class=dl>${Object.keys(cn).map(k=>`<button onclick="${go("stock",`sf='${k}';`)}"><i style="background:${hc[k]}"></i>${k}: ${cn[k]}</button>`).join("")}</div></div></section></div>
+ ${ch}
+ <div class=cols><section class=card><h2>Recent requests</h2>${tbl(["Request","Machine","Problem","Status"],R.slice(0,5).map(r=>[rl(r.id),`${r.f}, ${r.m}`,esc(r.p),sb(r)]))}</section>
+ <section class=card><h2>Needs attention</h2><div class=ls>${P.filter(p=>urg(p)!="Green").sort((a,b)=>a.s/a.m-b.s/b.m).slice(0,5).map(p=>`<button onclick="vw={t:'p',id:${p.id}};render()"><span class=r><span>${p.n}</span><span class="b ${urg(p)}">${p.s} / ${p.m}</span></span><span class=pb><span style="width:${Math.min(100,p.s/(p.m*2)*100)}%;background:${hc[urg(p)]}"></span></span></button>`).join("")}</div></section></div>`}
+function repPage(){const L=R.filter(r=>rpf=="All"||r.f==rpf),tot=L.reduce((a,r)=>a+(r.cost||0),0);
+ return`<h1>Reports</h1><p class=mu>Maintenance requests with material cost booked to each machine.</p>
+ <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">${chips(["All",...Object.keys(F)],rpf,"rpf")}<button class=sec onclick="T('Dummy export: no file is created in this prototype.')">Export to Excel</button></div>
+ ${tbl(["Request","Date","Floor","Machine","Problem","Parts","Status","Cost"],L.map(r=>[rl(r.id),r.d,r.f,r.m,esc(r.p),r.parts.map(([i,q])=>`${P[i].n} × ${q}`).join("<br>"),r.s,r.cost!=null?rs(r.cost):"Not yet booked"]))}<p>Total booked: <b>${rs(tot)}</b></p>`}
+function costPage(){let all=0;
+ const out=Object.entries(F).map(([f,ms])=>{let ft=0;const rows=ms.map(m=>{const l=R.filter(r=>r.m==m),bk=l.filter(r=>r.cost!=null).reduce((a,r)=>a+r.cost,0),pd=l.filter(r=>r.cost==null).reduce((a,r)=>a+cost(r),0),t=H[m]+bk;ft+=t;return[`<button class=lk onclick="vw={t:'m',id:'${m}'};render()">${m}</button>`,l.length,rs(H[m]),rs(bk),rs(pd),`<b>${rs(t)}</b>`]});all+=ft;
+  return`<h2>${f}: ${rs(ft)}</h2>${tbl(["Machine","Requests","Earlier repairs this year","Booked from requests","Pending (estimate)","Total cost"],rows)}`}).join("");
+ return`<h1>Machines and Cost</h1><p class=mu>Maintenance and repair cost per machine, grouped by production floor. Factory total: <b>${rs(all)}</b>.</p>${out}`}
+function stockPage(){
+ const o={Red:0,Yellow:1,Green:2},c={Red:0,Yellow:0,Green:0};P.forEach(p=>c[urg(p)]++);
+ const L=P.filter(p=>sf=="All"||urg(p)==sf).sort((a,b)=>o[urg(a)]-o[urg(b)]||a.n.localeCompare(b.n));
+ return`<h1>Stock List</h1><p class=mu>Red: at or below minimum. Yellow: within 50% above minimum. Green: healthy.</p>
+ ${chips(["All","Red","Yellow","Green"],sf,"sf")}<p class=mu>${c.Red} red, ${c.Yellow} yellow, ${c.Green} green of ${P.length} products.</p>
+ <div class=tw><table><thead><tr><th>Product</th><th>Current stock</th><th>Minimum level</th><th>Urgency</th></tr></thead><tbody>
+ ${L.map(p=>`<tr class=ck onclick="vw={t:'p',id:${p.id}};render()"><td>${p.n}</td><td class=num>${p.s}</td><td class=num>${p.m}</td><td><span class="b ${urg(p)}">${urg(p)}</span></td></tr>`).join("")}</tbody></table></div>`}
+render();
+</script></body></html>
